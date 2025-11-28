@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+<p>main email use korben oitai apnader ke email gula deya hobe</p>
+<style>
+    body { font-family: Arial; background:#f2f2f2; padding:40px; }
+    .box{ max-width:400px; margin:auto; background:white; padding:25px; border-radius:8px; }
+    input,button{ width:100%; padding:10px; margin-top:10px; }
+    button{ background:#007bff; border:none; color:white; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Account</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="pass" placeholder="Password" type="password">
+
+    <button onclick="signup()">Sign Up</button>
+
+    <p style="text-align:center;margin-top:10px;">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+</div>
+
+<script>
+// ========== USER SIGN UP ==========
+function signup() {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("pass").value.trim();
+
+    if(!name || !email || !pass){
+        alert("Fill all fields!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+    // duplicate email check
+    if(users.some(u => u.email === email)){
+        alert("Email already exists!");
+        return;
+    }
+
+    users.push({
+        name,
+        email,
+        pass,
+        balance: 0,
+        history: []
+    });
+
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Account created successfully!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

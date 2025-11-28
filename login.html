@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+    body { font-family: Arial; background:#f2f2f2; padding:40px; }
+    .box{ max-width:400px; margin:auto; background:white; padding:25px; border-radius:8px; }
+    input,button{ width:100%; padding:10px; margin-top:10px; }
+    button{ background:#28a745; border:none; color:white; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>User Login</h2>
+
+    <input id="email" placeholder="Email">
+    <input id="pass" placeholder="Password" type="password">
+
+    <button onclick="login()">Login</button>
+
+    <p style="text-align:center;margin-top:10px;">
+        Don’t have an account?
+        <a href="signup.html">Create Account</a>
+    </p>
+</div>
+
+<script>
+// ========== LOGIN ==========
+function login() {
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("pass").value.trim();
+
+    let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+    let user = users.find(u => u.email === email && u.pass === pass);
+
+    if(!user){
+        alert("Incorrect email or password");
+        return;
+    }
+
+    // save current user (auto-login)
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    alert("Login successful!");
+    window.location.href = "dashboard.html"; // your user dashboard
+}
+</script>
+
+</body>
+</html>
